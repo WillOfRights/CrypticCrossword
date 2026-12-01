@@ -32,6 +32,17 @@ sealed class CrypticClueExplanationPart {
     }
 
     /**
+     * A synonym in part of an explanation for a cryptic clue.
+     */
+    @Serializable
+    @SerialName("CrypticExplanationSynonym")
+    data class ExplanationSynonymPart(
+        override val text: String,
+    ) : CrypticClueExplanationPart() {
+        override val isYieldedText = false
+    }
+
+    /**
      * Fodder in part of an explanation for a cryptic clue.
      */
     @Serializable
