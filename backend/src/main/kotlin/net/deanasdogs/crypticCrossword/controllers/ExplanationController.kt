@@ -15,13 +15,18 @@ class ExplanationController(
     fun explanationTest(): CrypticClueExplanation {
         val successResult =
             clueParser.parseCrypticClue(
-                "Def1 def2",
-                "FOO",
-                """{"type": "doubleDefinition", "children":
+                "Def1 placeholder test",
+                "FOOBAR",
+                """{"type": "definitionAndWordplay", "children":
                         |[
-                            |{"type": "definition", "clueText": "Def1", "yield": "FOO"},
+                            |{"type": "definition", "clueText": "Def1", "yield": "FOOBAR"},
                             |{"type": "nonIndicatorText", "clueText": " "},
-                            |{"type": "definition", "clueText": "def2", "yield": "FOO", "isPrimaryDefinition": "false"}
+                            |{"type": "crypticJuxtaposition", "children":
+                                |[
+                                    |{"type": "crypticSynonym", "clueText": "placeholder", "yield": "FOO" },
+                                    |{"type": "nonIndicatorText", "clueText": " "},
+                                    |{"type": "crypticSynonym", "clueText": "test", "yield": "BAR" }
+                                |]}
                         |]}
                 """.trimMargin(),
             ) as ParseResult.Success
