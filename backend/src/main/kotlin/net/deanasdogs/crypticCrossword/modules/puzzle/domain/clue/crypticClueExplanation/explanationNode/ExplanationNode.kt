@@ -51,6 +51,6 @@ abstract class ExplanationNode {
      * of showing how it changes the yielded text, it will display as these nodes. This allows for self-explanatory
      * parts like fodder to not require their own step.
      */
-    fun getAsPartsConsideredYielded(): List<CrypticClueExplanationPart> = listOfNotNull(getAsYieldedPart())
+    open fun getAsPartsConsideredYielded(): List<CrypticClueExplanationPart> = listOfNotNull(getAsYieldedPart())
 }
 
