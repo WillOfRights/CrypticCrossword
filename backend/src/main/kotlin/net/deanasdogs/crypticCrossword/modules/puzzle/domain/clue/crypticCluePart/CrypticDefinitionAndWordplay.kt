@@ -113,7 +113,7 @@ data class CrypticDefinitionAndWordplay(
             },
         )
 
-        explanationSteps.add(BaseCrypticCluePart.getFinalExplanationStep(clueText, children))
+        explanationSteps.add(getFinalExplanationStep(clueText, children))
 
         return CrypticClueExplanation(
             clueText,
