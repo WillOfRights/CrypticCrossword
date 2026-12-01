@@ -26,6 +26,8 @@ data class CrypticSynonym(
             override fun localConstructAsExplanationParts(
                 childClueParts: List<List<CrypticClueExplanationPart>>,
                 revealOwnIndicator: Boolean,
-            ): List<CrypticClueExplanationPart> = listOf(CrypticClueExplanationPart.ExplanationIgnoredPart(clueText))
+            ): List<CrypticClueExplanationPart> =
+                if (revealOwnIndicator) listOf(CrypticClueExplanationPart.ExplanationSynonymPart(clueText))
+                else listOf(CrypticClueExplanationPart.ExplanationIgnoredPart(clueText))
         }
 }
