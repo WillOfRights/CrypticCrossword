@@ -15,7 +15,7 @@ class ExplanationController(
     fun explanationTest(): CrypticClueExplanation {
         val successResult =
             clueParser.parseCrypticClue(
-                "Def1 placeholder test",
+                "Def1 placeholder bar",
                 "FOOBAR",
                 """{"type": "definitionAndWordplay", "children":
                         |[
@@ -25,7 +25,7 @@ class ExplanationController(
                                 |[
                                     |{"type": "crypticSynonym", "clueText": "placeholder", "yield": "FOO" },
                                     |{"type": "nonIndicatorText", "clueText": " "},
-                                    |{"type": "crypticSynonym", "clueText": "test", "yield": "BAR" }
+                                    |{"type": "crypticFodder", "clueText": "bar", "yield": "BAR"}
                                 |]}
                         |]}
                 """.trimMargin(),

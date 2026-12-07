@@ -7,5 +7,8 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 sealed class CrypticCluePart {
+    /**
+     * The clue text as written by this part of a cryptic clue.
+     */
     abstract val clueText: String
 }
