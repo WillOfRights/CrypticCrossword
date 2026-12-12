@@ -81,6 +81,18 @@ frontend-build mode="production": _ensure-run-dir
 
 # --- Quality ---
 
+# Run backend tests; optional filter is passed to -Dtest
+# e.g. `just test ClueParserTest` or `just test 'ClueParserTest#basicClueIntegrationTests'`
+test filter="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd backend
+    if [ -n '{{filter}}' ]; then
+        ./mvnw clean test -Dtest='{{filter}}'
+    else
+        ./mvnw clean test
+    fi
+
 format:
     #!/usr/bin/env bash
     set -euo pipefail
