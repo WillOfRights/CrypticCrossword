@@ -1,11 +1,15 @@
 package net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart
 
+import arrow.core.EitherNel
+import arrow.core.flattenOrAccumulate
+import arrow.core.right
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.CrypticClueExplanationPart
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.ExplanationIndicatorType
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.explanationNode.SimpleWordplayExplanationNode
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.explanationNode.WordplayExplanationNode
+import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart.common.CluePartValidationError
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart.common.ParentCluePart
 
 /**
@@ -18,45 +22,39 @@ data class CrypticJuxtaposition(
 ) : CrypticWordplay(),
     ParentCluePart,
     CrypticIndicable<CrypticJuxtaposition> {
-    // TODO: Move to validateSelf.
-    init {
-        // Validate that the children match the predicate we expect.
-        validateChildClueParts {
-            it is CrypticWordplay ||
-                it is CrypticNonIndicatorText ||
-                it is CrypticJuxtapositionIndicator
-        }
-    }
-
     // Clue text is default clue text from joining children
-    override val clueText: String = defaultClueText
+    override val clueText: String get() = defaultClueText
 
-    private val indicator: CrypticJuxtapositionIndicator? =
-        ParentCluePart.Companion.getOptionalChild(children) {
-            it is CrypticJuxtapositionIndicator
+    private val indicator: CrypticJuxtapositionIndicator?
+        get() = ParentCluePart.getOptionalChild(children) { it is CrypticJuxtapositionIndicator }
+
+    /**
+     * Whether the indicator places the first wordplay part after the second, which only makes sense with exactly two.
+     */
+    private val isReversed: Boolean get() = indicator?.isBefore == false
+
+    // The yield is the yield of all the child wordplays combined, or the second before the first if there is an
+    // "after" indicator.
+    override val yield: String
+        get() {
+            val wordplays = children.filterIsInstance<CrypticWordplay>()
+            return (if (isReversed) wordplays.reversed() else wordplays).joinToString(separator = "") { it.yield }
         }
 
-    // TODO: Move to validateSelf.
-    init {
-        if (indicator != null && !indicator.isBefore) {
-            assert(children.filterIsInstance<CrypticWordplay>().size == 2) {
-                "If a juxtaposition indicator is used that places the first part after the second, there should be " +
-                    "exactly two children."
-            }
-        }
-    }
-
-    // The yield is the yield of all the child wordplays combined, or the second before the first if there is a
-    // before indicator.
-    override val yield: String =
-        if (indicator != null && !indicator.isBefore) {
-            children
-                .filterIsInstance<CrypticWordplay>()[1]
-                .yield
-                .plus(children.filterIsInstance<CrypticWordplay>()[0].yield)
-        } else {
-            children.filterIsInstance<CrypticWordplay>().joinToString(separator = "") { it.yield }
-        }
+    override fun validateSelf(): EitherNel<CluePartValidationError, Unit> =
+        listOf(
+            validateChildClueParts {
+                it is CrypticWordplay ||
+                    it is CrypticNonIndicatorText ||
+                    it is CrypticJuxtapositionIndicator
+            },
+            validateChildCount("juxtaposition indicator", 0..1) { it is CrypticJuxtapositionIndicator },
+            if (isReversed) {
+                validateChildCount("wordplay (with an \"after\" indicator)", 2..2) { it is CrypticWordplay }
+            } else {
+                Unit.right()
+            },
+        ).flattenOrAccumulate().map { }
 
     override fun getWordplayExplanationNode(): WordplayExplanationNode {
         return object : SimpleWordplayExplanationNode(

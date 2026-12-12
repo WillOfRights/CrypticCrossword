@@ -13,5 +13,4 @@ data class CrypticDefinition(
     override val clueText: String,
     override val yield: String,
     val isPrimaryDefinition: Boolean = true,
-) : CrypticCluePart(), YieldableCluePart {
-}
+) : CrypticCluePart(), YieldableCluePart

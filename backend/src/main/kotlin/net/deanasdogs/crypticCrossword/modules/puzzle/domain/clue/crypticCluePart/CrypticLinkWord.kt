@@ -8,5 +8,4 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 @SerialName("linkWord")
-data class CrypticLinkWord(override val clueText: String) : CrypticCluePart() {
-}
+data class CrypticLinkWord(override val clueText: String) : CrypticCluePart()

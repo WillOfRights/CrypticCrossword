@@ -20,13 +20,15 @@ sealed class BaseCrypticCluePart :
     CrypticClueExplainable {
     companion object {
         /**
-         * Shared function to use the list of children to create the final revealed parts in the explanation of a whole clue.
+         * Shared function to use the list of children to create the final revealed parts in the explanation of a
+         * whole clue.
          */
         fun getFinalRevealedPartsFromChildren(children: List<CrypticCluePart>) =
             children.flatMap {
                 when {
                     (it is CrypticWordplay) -> it.getWordplayExplanationNode().getAsFinalRevealedParts()
-                    (it is CrypticDefinition) -> listOf(CrypticClueExplanationPart.ExplanationDefinitionPart(it.clueText))
+                    (it is CrypticDefinition) ->
+                        listOf(CrypticClueExplanationPart.ExplanationDefinitionPart(it.clueText))
                     (it is CrypticLinkWord) -> listOf(CrypticClueExplanationPart.ExplanationLinkPart(it.clueText))
                     else -> listOf(CrypticClueExplanationPart.ExplanationIgnoredPart(it.clueText))
                 }

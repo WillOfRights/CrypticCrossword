@@ -37,7 +37,9 @@ data class CrypticFodder(
             override fun process(
                 addExplanationStep: (CrypticClueExplanationStep) -> Unit,
                 constructAsExplanationParts: (List<CrypticClueExplanationPart>) -> List<CrypticClueExplanationPart>,
-            ) {}
+            ) {
+                // Fodder is self-explanatory, so it needs no explanation step of its own.
+            }
 
             override fun getAsIgnoredPart(): CrypticClueExplanationPart.ExplanationIgnoredPart =
                 CrypticClueExplanationPart.ExplanationIgnoredPart(clueText)

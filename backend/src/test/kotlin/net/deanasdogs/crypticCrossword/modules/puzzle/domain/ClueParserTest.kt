@@ -29,6 +29,7 @@ class ClueParserTest(
      */
     @ParameterizedTest(name = "Parse {0}")
     @MethodSource("basicIntegrationTestCases")
+    @Suppress("LongParameterList") // One parameter per column of the test case table.
     fun basicClueIntegrationTests(
         testCaseName: String,
         clueText: String,
@@ -58,6 +59,7 @@ class ClueParserTest(
 
     companion object {
         @JvmStatic
+        @Suppress("LongMethod") // A test data table - it grows with every case.
         fun basicIntegrationTestCases(): Stream<Arguments> =
             Stream.of(
                 // Double definition
