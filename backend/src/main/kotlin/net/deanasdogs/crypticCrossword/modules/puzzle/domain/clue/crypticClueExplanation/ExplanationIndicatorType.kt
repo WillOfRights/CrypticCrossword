@@ -5,5 +5,4 @@ package net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueEx
  */
 enum class ExplanationIndicatorType {
     JUXTAPOSITION,
-    ;
 }

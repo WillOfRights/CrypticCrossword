@@ -141,7 +141,9 @@ class ClueParserTest(
                                 ),
                             ),
                     ),
-                    4, // TODO: Make this 3 when non-indicator juxtapositions do not require a step
+                    // TODO(https://github.com/WillOfRights/CrypticCrossword/issues/10):
+                    //  Make this 3 when non-indicator juxtapositions do not require a step
+                    4,
                 ),
                 // Cryptic juxtaposition with indicator
                 Arguments.of(

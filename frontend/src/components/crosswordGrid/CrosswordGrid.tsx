@@ -2,8 +2,8 @@ import * as React from 'react';
 
 import { PuzzleMouseActions } from '../interactablePuzzle/InteractablePuzzleMouse';
 
-import { GRID_BORDER_OUTLINE_SIZE, GRID_SQUARE_SIZE, } from './CrosswordGridConstants';
-import { ClueBorder, PuzzleSquareWithHighlight, SquareType, } from './CrosswordGridTypes';
+import { GRID_BORDER_OUTLINE_SIZE, GRID_SQUARE_SIZE } from './CrosswordGridConstants';
+import { ClueBorder, PuzzleSquareWithHighlight, SquareType } from './CrosswordGridTypes';
 import GridSquare from './GridSquare';
 import GridBorder from './GridBorder';
 import GridLines from './GridLines';
@@ -13,17 +13,17 @@ interface CrosswordGridProps {
     /**
      * 2D Array of all the puzzle squares, first stored by column and then row.
      */
-    puzzleSquares: PuzzleSquareWithHighlight[][],
+    puzzleSquares: PuzzleSquareWithHighlight[][];
 
     /**
      * Borders of clues that need to be outlined to show their status in the puzzle.
      */
-    clueBorders?: ClueBorder[],
+    clueBorders?: ClueBorder[];
 
     /**
      * Mouse control actions relating to using the crossword grid. Undefined if this is not interactive.
      */
-    mouseActions?: PuzzleMouseActions,
+    mouseActions?: PuzzleMouseActions;
 }
 
 /**
@@ -39,20 +39,24 @@ function CrosswordGrid({ puzzleSquares, clueBorders = [], mouseActions }: Crossw
     const realWidth = squaresWidth * GRID_SQUARE_SIZE + 2 * GRID_BORDER_OUTLINE_SIZE;
     const realHeight = squaresHeight * GRID_SQUARE_SIZE + 2 * GRID_BORDER_OUTLINE_SIZE;
 
-    return <svg width={realWidth} height={realHeight} className={'crossword-grid'}>
-        {_createGridSquares(puzzleSquares, mouseActions)}
-        <GridLines squaresWidth={squaresWidth} squaresHeight={squaresHeight} />
-        <GridBorder squaresWidth={squaresWidth} squaresHeight={squaresHeight} />
-        <GridClueBorders clueBorders={clueBorders} />
-    </svg>;
+    return (
+        <svg width={realWidth} height={realHeight} className={'crossword-grid'}>
+            {_createGridSquares(puzzleSquares, mouseActions)}
+            <GridLines squaresWidth={squaresWidth} squaresHeight={squaresHeight} />
+            <GridBorder squaresWidth={squaresWidth} squaresHeight={squaresHeight} />
+            <GridClueBorders clueBorders={clueBorders} />
+        </svg>
+    );
 }
 
 /**
  * Validate props, returns true if they are successfully validated and otherwise false.
  */
 function _validateProps({ puzzleSquares }: CrosswordGridProps) {
-    if (puzzleSquares.length === 0
-        || puzzleSquares.some(puzzleSquareRow => puzzleSquareRow.length != puzzleSquares.length)) {
+    if (
+        puzzleSquares.length === 0 ||
+        puzzleSquares.some((puzzleSquareRow) => puzzleSquareRow.length != puzzleSquares.length)
+    ) {
         // Puzzle squares have zero length or not a uniform grid
         return false;
     }
@@ -79,7 +83,7 @@ function _createGridSquares(puzzleSquares: PuzzleSquareWithHighlight[][], mouseA
                     key={`${rowIdx}-${colIdx}`}
                     highlightType={isBlock ? undefined : puzzleSquare.highlightType}
                     onClick={mouseActions?.onSquareClickForSquare(rowIdx, colIdx)}
-                />
+                />,
             );
         }
     }

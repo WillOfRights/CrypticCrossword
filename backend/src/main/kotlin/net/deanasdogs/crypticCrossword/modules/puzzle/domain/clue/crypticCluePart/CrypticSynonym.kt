@@ -27,7 +27,10 @@ data class CrypticSynonym(
                 childClueParts: List<List<CrypticClueExplanationPart>>,
                 revealOwnIndicator: Boolean,
             ): List<CrypticClueExplanationPart> =
-                if (revealOwnIndicator) listOf(CrypticClueExplanationPart.ExplanationSynonymPart(clueText))
-                else listOf(CrypticClueExplanationPart.ExplanationIgnoredPart(clueText))
+                if (revealOwnIndicator) {
+                    listOf(CrypticClueExplanationPart.ExplanationSynonymPart(clueText))
+                } else {
+                    listOf(CrypticClueExplanationPart.ExplanationIgnoredPart(clueText))
+                }
         }
 }

@@ -4,12 +4,12 @@ const { useRef, useState, useCallback } = React;
 import type { Dispatch, SetStateAction } from 'react';
 
 import InteractablePuzzleBoard from './InteractablePuzzleBoard';
-import { PuzzleSquareContent, SquareType, ClueDirection, } from "../crosswordGrid/CrosswordGridTypes";
-import { CluePanelClue, CluePanelSolutionState, } from "../cluePanel/CluePanelTypes";
-import { ClueSolutionStates, CluesByDirection, } from "./InteractablePuzzleTypes";
-import { toWireClueDirection, fromWireClueDirection, } from "./InteractablePuzzleUtils";
-import { useCheckClueGuess, useGameMessages } from "../../connections/game/GameSocket";
-import { GuessResultType, } from '../../schemas/domain/game/GameServerMessage';
+import { PuzzleSquareContent, SquareType, ClueDirection } from '../crosswordGrid/CrosswordGridTypes';
+import { CluePanelClue, CluePanelSolutionState } from '../cluePanel/CluePanelTypes';
+import { ClueSolutionStates, CluesByDirection } from './InteractablePuzzleTypes';
+import { toWireClueDirection, fromWireClueDirection } from './InteractablePuzzleUtils';
+import { useCheckClueGuess, useGameMessages } from '../../connections/game/GameSocket';
+import { GuessResultType } from '../../schemas/domain/game/GameServerMessage';
 
 /**
  * An interactable puzzle on the site: owns the server connection (grading a clue's guess once
@@ -28,7 +28,7 @@ function InteractablePuzzle() {
     // so an unchanged guess never triggers a repeat request.
     const gradedGuessesRef = useRef<CluesByDirection<string>>({ across: new Map(), down: new Map() });
 
-    useGameMessages(message => {
+    useGameMessages((message) => {
         switch (message.type) {
             case 'guessResult':
                 _applyGuessResult(message, gradedGuessesRef.current, setAcrossClueStates, setDownClueStates);
@@ -42,22 +42,26 @@ function InteractablePuzzle() {
         }
     });
 
-    const onClueGuessChanged = useCallback((direction: ClueDirection, clueNumber: number, guess: string, isComplete: boolean) => {
-        const gradedGuesses = direction === ClueDirection.ACROSS ? gradedGuessesRef.current.across : gradedGuessesRef.current.down;
-        const setClueStates = direction === ClueDirection.ACROSS ? setAcrossClueStates : setDownClueStates;
+    const onClueGuessChanged = useCallback(
+        (direction: ClueDirection, clueNumber: number, guess: string, isComplete: boolean) => {
+            const gradedGuesses =
+                direction === ClueDirection.ACROSS ? gradedGuessesRef.current.across : gradedGuessesRef.current.down;
+            const setClueStates = direction === ClueDirection.ACROSS ? setAcrossClueStates : setDownClueStates;
 
-        if (!isComplete) {
-            gradedGuesses.delete(clueNumber);
-            setClueStates(prev => (prev.has(clueNumber) ? _withoutEntry(prev, clueNumber) : prev));
-            return;
-        }
-        if (gradedGuesses.get(clueNumber) === guess) {
-            return;
-        }
-        gradedGuesses.set(clueNumber, guess);
-        setClueStates(prev => new Map(prev).set(clueNumber, CluePanelSolutionState.COMPLETED_UNVERIFIED));
-        checkClueGuess({ direction: toWireClueDirection(direction), clueNumber, guess });
-    }, [checkClueGuess]);
+            if (!isComplete) {
+                gradedGuesses.delete(clueNumber);
+                setClueStates((prev) => (prev.has(clueNumber) ? _withoutEntry(prev, clueNumber) : prev));
+                return;
+            }
+            if (gradedGuesses.get(clueNumber) === guess) {
+                return;
+            }
+            gradedGuesses.set(clueNumber, guess);
+            setClueStates((prev) => new Map(prev).set(clueNumber, CluePanelSolutionState.COMPLETED_UNVERIFIED));
+            checkClueGuess({ direction: toWireClueDirection(direction), clueNumber, guess });
+        },
+        [checkClueGuess],
+    );
 
     return (
         <InteractablePuzzleBoard
@@ -84,20 +88,17 @@ function _applyGuessResult(
     const { clueNumber } = message.puzzleClueKey;
     const direction = fromWireClueDirection(message.puzzleClueKey.clueDirection);
 
-    const gradedGuesses = direction === ClueDirection.ACROSS
-        ? gradedGuessesByDirection.across
-        : gradedGuessesByDirection.down;
+    const gradedGuesses =
+        direction === ClueDirection.ACROSS ? gradedGuessesByDirection.across : gradedGuessesByDirection.down;
     if (gradedGuesses.get(clueNumber) !== message.guess) {
         return;
     }
 
-    const setClueStates = direction === ClueDirection.ACROSS
-        ? setAcrossClueStates
-        : setDownClueStates;
+    const setClueStates = direction === ClueDirection.ACROSS ? setAcrossClueStates : setDownClueStates;
     const state = message.isCorrect
         ? CluePanelSolutionState.VERIFIED_CORRECT
         : CluePanelSolutionState.VERIFIED_INCORRECT;
-    setClueStates(prev => new Map(prev).set(clueNumber, state));
+    setClueStates((prev) => new Map(prev).set(clueNumber, state));
 }
 
 function _withoutEntry<K, V>(map: Map<K, V>, key: K): Map<K, V> {
@@ -112,56 +113,26 @@ function _withoutEntry<K, V>(map: Map<K, V>, key: K): Map<K, V> {
  */
 function _fakeRevealedState() {
     const initialPuzzleSquares: PuzzleSquareContent[][] = [
-        [
-            { fill: '', number: 1 },
-            { fill: '', },
-            { fill: '', number: 2 },
-            SquareType.BLOCK,
-            { fill: '', number: 3 },
-        ],
-        [
-            { fill: '', },
-            SquareType.BLOCK,
-            { fill: '', number: 4 },
-            { fill: '', },
-            { fill: '', },
-        ],
-        [
-            { fill: '', number: 5 },
-            { fill: '', number: 6 },
-            { fill: '', },
-            SquareType.BLOCK,
-            SquareType.BLOCK,
-        ],
-        [
-            SquareType.BLOCK,
-            { fill: '', },
-            SquareType.BLOCK,
-            { fill: '', number: 7 },
-            { fill: '', },
-        ],
-        [
-            { fill: '', number: 8 },
-            { fill: '', },
-            { fill: '', },
-            SquareType.BLOCK,
-            SquareType.BLOCK,
-        ],
+        [{ fill: '', number: 1 }, { fill: '' }, { fill: '', number: 2 }, SquareType.BLOCK, { fill: '', number: 3 }],
+        [{ fill: '' }, SquareType.BLOCK, { fill: '', number: 4 }, { fill: '' }, { fill: '' }],
+        [{ fill: '', number: 5 }, { fill: '', number: 6 }, { fill: '' }, SquareType.BLOCK, SquareType.BLOCK],
+        [SquareType.BLOCK, { fill: '' }, SquareType.BLOCK, { fill: '', number: 7 }, { fill: '' }],
+        [{ fill: '', number: 8 }, { fill: '' }, { fill: '' }, SquareType.BLOCK, SquareType.BLOCK],
     ];
 
     const acrossCluePanelClues: CluePanelClue[] = [
-        { clueText: 'DOG', number: 1, },
-        { clueText: 'OWE', number: 4, },
-        { clueText: 'MID', number: 5, },
-        { clueText: 'IS', number: 7, },
-        { clueText: 'ACE', number: 8, },
+        { clueText: 'DOG', number: 1 },
+        { clueText: 'OWE', number: 4 },
+        { clueText: 'MID', number: 5 },
+        { clueText: 'IS', number: 7 },
+        { clueText: 'ACE', number: 8 },
     ];
 
     const downCluePanelClues: CluePanelClue[] = [
-        { clueText: 'DIM', number: 1, },
-        { clueText: 'GOD', number: 2, },
-        { clueText: 'ME', number: 3, },
-        { clueText: 'INC', number: 6, },
+        { clueText: 'DIM', number: 1 },
+        { clueText: 'GOD', number: 2 },
+        { clueText: 'ME', number: 3 },
+        { clueText: 'INC', number: 6 },
     ];
 
     return {

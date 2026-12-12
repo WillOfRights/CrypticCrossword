@@ -14,10 +14,11 @@ class ExplanationController(
     @GetMapping("/explain")
     fun explanationTest(): CrypticClueExplanation {
         val parsedClue =
-            clueParser.parseCrypticClue(
-                "Def1 placeholder bar",
-                "FOOBAR",
-                """{"type": "definitionAndWordplay", "children":
+            clueParser
+                .parseCrypticClue(
+                    "Def1 placeholder bar",
+                    "FOOBAR",
+                    """{"type": "definitionAndWordplay", "children":
                         |[
                             |{"type": "definition", "clueText": "Def1", "yield": "FOOBAR"},
                             |{"type": "nonIndicatorText", "clueText": " "},
@@ -28,8 +29,8 @@ class ExplanationController(
                                     |{"type": "crypticFodder", "clueText": "bar" }
                                 |]}
                         |]}
-                """.trimMargin(),
-            ).getOrElse { errors -> error(errors.joinToString("; ") { it.message }) }
+                    """.trimMargin(),
+                ).getOrElse { errors -> error(errors.joinToString("; ") { it.message }) }
         return parsedClue.baseCrypticCluePart.getExplanation()
     }
 }

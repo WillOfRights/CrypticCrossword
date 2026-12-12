@@ -1,10 +1,10 @@
-import { InteractablePuzzleNavigationActions, } from "./InteractablePuzzleNavigation";
-import { InteractablePuzzleFocus, InteractablePuzzleUnfocused, } from "./InteractablePuzzleTypes";
-import React, { RefObject, useEffect, } from "react";
+import { InteractablePuzzleNavigationActions } from './InteractablePuzzleNavigation';
+import { InteractablePuzzleFocus, InteractablePuzzleUnfocused } from './InteractablePuzzleTypes';
+import React, { RefObject, useEffect } from 'react';
 
 type KeyboardInputFocusProps = {
-  onFocus: (e: React.FocusEvent<HTMLElement>) => void;
-  onBlur: (e: React.FocusEvent<HTMLElement>) => void;
+    onFocus: (e: React.FocusEvent<HTMLElement>) => void;
+    onBlur: (e: React.FocusEvent<HTMLElement>) => void;
 };
 
 /**
@@ -12,32 +12,29 @@ type KeyboardInputFocusProps = {
  * for the hidden input ref.
  */
 function useKeyboardInputFocusSync(
-  navigationActions: InteractablePuzzleNavigationActions,
-  focus: InteractablePuzzleFocus,
-  keyboardInputRef: RefObject<HTMLInputElement | null>):
-  KeyboardInputFocusProps {
-  const isPuzzleFocused = focus !== InteractablePuzzleUnfocused.NOT_FOCUSED;
+    navigationActions: InteractablePuzzleNavigationActions,
+    focus: InteractablePuzzleFocus,
+    keyboardInputRef: RefObject<HTMLInputElement | null>,
+): KeyboardInputFocusProps {
+    const isPuzzleFocused = focus !== InteractablePuzzleUnfocused.NOT_FOCUSED;
 
-  useEffect(() => {
-    if (isPuzzleFocused && document.activeElement !== keyboardInputRef.current) {
-      keyboardInputRef.current?.focus({ preventScroll: true });
-    }
-  }, [isPuzzleFocused]);
+    useEffect(() => {
+        if (isPuzzleFocused && document.activeElement !== keyboardInputRef.current) {
+            keyboardInputRef.current?.focus({ preventScroll: true });
+        }
+    }, [isPuzzleFocused]);
 
-  const onFocus = () => {
-    if (!isPuzzleFocused) {
-      navigationActions.focusFirstSquare();
-    }
-  };
+    const onFocus = () => {
+        if (!isPuzzleFocused) {
+            navigationActions.focusFirstSquare();
+        }
+    };
 
-  const onBlur = () => {
-    navigationActions.unfocus();
-  };
+    const onBlur = () => {
+        navigationActions.unfocus();
+    };
 
-  return { onFocus, onBlur, };
+    return { onFocus, onBlur };
 }
 
-export {
-  useKeyboardInputFocusSync,
-  KeyboardInputFocusProps,
-}
+export { useKeyboardInputFocusSync, KeyboardInputFocusProps };

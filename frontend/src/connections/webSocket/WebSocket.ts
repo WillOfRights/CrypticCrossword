@@ -1,9 +1,9 @@
-import {useCallback, useEffect, useRef,} from "react";
-import {UseWebSocketOptions} from "./WebSocketTypes";
+import { useCallback, useEffect, useRef } from 'react';
+import { UseWebSocketOptions } from './WebSocketTypes';
 
 interface UseWebSocketProps {
-    url: string,
-    options: UseWebSocketOptions,
+    url: string;
+    options: UseWebSocketOptions;
 }
 
 const defaultOptions: UseWebSocketOptions = {
@@ -17,8 +17,8 @@ const defaultOptions: UseWebSocketOptions = {
  * Custom useWebSocket hook. See https://websocket.org/guides/frameworks/react/#custom-hook-usewebsocket, adapted for
  * typed React.
  */
-function useWebSocket({url, options = defaultOptions} : UseWebSocketProps) {
-    const {onMessage, onOpen, onClose, reconnect} = options;
+function useWebSocket({ url, options = defaultOptions }: UseWebSocketProps) {
+    const { onMessage, onOpen, onClose, reconnect } = options;
 
     // Use a ref so that connect doesn't change identity after re-renders.
     const callbacksRef = useRef({ onMessage, onOpen, onClose });
@@ -71,7 +71,7 @@ function useWebSocket({url, options = defaultOptions} : UseWebSocketProps) {
         connect();
         return () => {
             clearTimeout(reconnectTimer.current);
-            wsRef.current?.close(1000, "hook cleanup");
+            wsRef.current?.close(1000, 'hook cleanup');
         };
     }, [connect]);
 
@@ -84,6 +84,4 @@ function useWebSocket({url, options = defaultOptions} : UseWebSocketProps) {
     return { send, wsRef };
 }
 
-export {
-    useWebSocket,
-};
+export { useWebSocket };

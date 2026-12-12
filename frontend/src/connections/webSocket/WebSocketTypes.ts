@@ -5,10 +5,10 @@ enum WebSocketStatus {
 }
 
 type UseWebSocketOptions = {
-    onMessage: (message: unknown) => void,
-    onOpen: () => void,
-    onClose: (event: CloseEvent) => void,
-    reconnect: boolean,
+    onMessage: (message: unknown) => void;
+    onOpen: () => void;
+    onClose: (event: CloseEvent) => void;
+    reconnect: boolean;
 };
 
 /**
@@ -24,20 +24,15 @@ interface WebSocketContextValue {
     /**
      * Function for a receiver to send data via the websocket.
      */
-    send: (data: unknown) => void,
+    send: (data: unknown) => void;
     /**
      * Status of the websocket for receivers.
      */
-    status: WebSocketStatus,
+    status: WebSocketStatus;
     /**
      * Registers a listener called with every message received on the socket and returns an unsubscribe function.
      */
-    subscribe: (listener: MessageListener) => () => void,
+    subscribe: (listener: MessageListener) => () => void;
 }
 
-export {
-    WebSocketStatus,
-    UseWebSocketOptions,
-    MessageListener,
-    WebSocketContextValue,
-}
+export { WebSocketStatus, UseWebSocketOptions, MessageListener, WebSocketContextValue };

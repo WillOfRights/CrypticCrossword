@@ -16,8 +16,14 @@ object CrypticClueExplanationUtils {
      * Private interface for the two different types of mergeable objects.
      */
     private interface MergeableExplanationPart
-    private data class MergedCluePart(val text: String) : MergeableExplanationPart
-    private data class MergedYieldPart(val text: String) : MergeableExplanationPart
+
+    private data class MergedCluePart(
+        val text: String,
+    ) : MergeableExplanationPart
+
+    private data class MergedYieldPart(
+        val text: String,
+    ) : MergeableExplanationPart
 
     /**
      * Each step in a cryptic clue explanation yields the next step (except for the final step). Rather than use a
@@ -29,18 +35,20 @@ object CrypticClueExplanationUtils {
      *
      * @return `true` iff first is compatible with second via the relation mentioned above.
      */
-    fun isYieldRelation(first: CrypticClueExplanationStep, second: CrypticClueExplanationStep): Boolean {
-        return mergeExplanationParts(first.yieldedExplanationParts) ==
-                mergeExplanationParts(second.baseExplanationParts)
-    }
+    fun isYieldRelation(
+        first: CrypticClueExplanationStep,
+        second: CrypticClueExplanationStep,
+    ): Boolean =
+        mergeExplanationParts(first.yieldedExplanationParts) ==
+            mergeExplanationParts(second.baseExplanationParts)
 
     /**
      * Helper function to merge `CrypticClueExplanationPart`s based on the criteria that we want to merge all clue
      * parts and yield parts.
      */
-    private fun mergeExplanationParts(explanationParts: List<CrypticClueExplanationPart>)
-            : List<MergeableExplanationPart>
-    {
+    private fun mergeExplanationParts(
+        explanationParts: List<CrypticClueExplanationPart>,
+    ): List<MergeableExplanationPart> {
         val mergedExplanationParts = mutableListOf<MergeableExplanationPart>()
         val mergingStringBuilder: StringBuilder = StringBuilder()
         var mergingExplanationPartType: MergeableExplanationPartType? = null
@@ -54,8 +62,7 @@ object CrypticClueExplanationUtils {
                 mergedExplanationParts.add(MergedCluePart(mergingStringBuilder.toString()))
                 mergingExplanationPartType = MergeableExplanationPartType.YIELD_PART
                 mergingStringBuilder.clear()
-            }
-            else {
+            } else {
                 mergedExplanationParts.add(MergedYieldPart(mergingStringBuilder.toString()))
                 mergingExplanationPartType = MergeableExplanationPartType.CLUE_PART
                 mergingStringBuilder.clear()
@@ -69,11 +76,14 @@ object CrypticClueExplanationUtils {
                     // that we are currently merging
                     mergingStringBuilder.append(explanationPart.text)
                     mergingExplanationPartType =
-                        if (explanationPart.isYieldedText) MergeableExplanationPartType.YIELD_PART
-                        else MergeableExplanationPartType.CLUE_PART
+                        if (explanationPart.isYieldedText) {
+                            MergeableExplanationPartType.YIELD_PART
+                        } else {
+                            MergeableExplanationPartType.CLUE_PART
+                        }
                 }
 
-                MergeableExplanationPartType.CLUE_PART ->  {
+                MergeableExplanationPartType.CLUE_PART -> {
                     // If we are currently merging clue parts but encounter a yield part, flush
                     if (explanationPart.isYieldedText) {
                         flush(true)
@@ -81,7 +91,7 @@ object CrypticClueExplanationUtils {
                     mergingStringBuilder.append(explanationPart.text)
                 }
 
-                MergeableExplanationPartType.YIELD_PART ->  {
+                MergeableExplanationPartType.YIELD_PART -> {
                     // If we are currently merging yield parts but encounter a clue part, flush
                     if (!explanationPart.isYieldedText) {
                         flush(false)
@@ -96,5 +106,4 @@ object CrypticClueExplanationUtils {
 
         return mergedExplanationParts
     }
-
 }

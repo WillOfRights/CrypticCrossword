@@ -53,4 +53,3 @@ abstract class ExplanationNode {
      */
     open fun getAsPartsConsideredYielded(): List<CrypticClueExplanationPart> = listOfNotNull(getAsYieldedPart())
 }
-

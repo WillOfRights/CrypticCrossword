@@ -64,7 +64,8 @@ data class CrypticJuxtaposition(
                 .map { it.getWordplayExplanationNode() },
             yield,
         ) {
-            // TODO: If there is no indicator, we shouldn't have this require an explanation step
+            // TODO(https://github.com/WillOfRights/CrypticCrossword/issues/10):
+            //  If there is no indicator, we shouldn't have this require an explanation step
             override fun localConstructAsExplanationParts(
                 childClueParts: List<List<CrypticClueExplanationPart>>,
                 revealOwnIndicator: Boolean,

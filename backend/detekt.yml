@@ -1,0 +1,5 @@
+# Only overrides go here; everything else comes from detekt's defaults (buildUponDefaultConfig in the pom).
+style:
+  ForbiddenComment:
+    # A TODO/FIXME/STOPSHIP is allowed if it links to the GitHub issue tracking it.
+    allowedPatterns: 'https://github\.com/[\w.-]+/[\w.-]+/issues/\d+'

@@ -27,6 +27,7 @@ data class CrypticFodder(
     @Transient
     private val errorOrYield = YieldUtils.mapFodderToCanonicalYield(clueText)
     override val yield get() = errorOrYield.getOrElse { "" }
+
     override fun validateSelf(): EitherNel<CluePartValidationError, Unit> =
         errorOrYield
             .mapLeft { CluePartValidationError.InvalidClueTextAsFodder(clueText, it).nel() }

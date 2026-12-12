@@ -7,9 +7,9 @@ import org.springframework.boot.runApplication
 class CrypticCrosswordApplication
 
 /**
- * Application entry point.
+ * Application entry point. The spread operator is the standard Spring Boot idiom here, and copying `args` once at
+ * startup costs nothing.
  */
-// The spread is the standard Spring Boot idiom; copying `args` once at startup costs nothing.
 @Suppress("SpreadOperator")
 fun main(args: Array<String>) {
     runApplication<CrypticCrosswordApplication>(*args)

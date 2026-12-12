@@ -10,7 +10,6 @@ frontend/build/watch.mjs
 backend/src
 backend/target
 backend/pom.xml
-backend/baseline-crypticCrossword.xml
 
 justfile
 Procfile

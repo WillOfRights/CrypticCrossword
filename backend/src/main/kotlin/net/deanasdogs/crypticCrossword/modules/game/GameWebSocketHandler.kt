@@ -20,7 +20,9 @@ import java.util.concurrent.ConcurrentHashMap
  * alongside the session leaves room to rate-limit or time out a client sending guesses too
  * quickly, without otherwise reworking how sessions are tracked.
  */
-private class GameSession(val session: WebSocketSession) {
+private class GameSession(
+    val session: WebSocketSession,
+) {
     @Volatile
     var lastGuessAt: Instant? = null
 }
@@ -40,17 +42,18 @@ class GameWebSocketHandler : TextWebSocketHandler() {
         private const val REVEAL_THRESHOLD = 3
 
         /** Hardcoded answer key standing in for real puzzle data until persistence exists. */
-        private val ANSWER_KEY: Map<PuzzleClueKeyDTO, String> = mapOf(
-            PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 1) to "DOG",
-            PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 4) to "OWE",
-            PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 5) to "MID",
-            PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 7) to "IS",
-            PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 8) to "ACE",
-            PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 1) to "DIM",
-            PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 2) to "GOD",
-            PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 3) to "ME",
-            PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 6) to "INC",
-        )
+        private val ANSWER_KEY: Map<PuzzleClueKeyDTO, String> =
+            mapOf(
+                PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 1) to "DOG",
+                PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 4) to "OWE",
+                PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 5) to "MID",
+                PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 7) to "IS",
+                PuzzleClueKeyDTO(ClueDirectionDTO.ACROSS, 8) to "ACE",
+                PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 1) to "DIM",
+                PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 2) to "GOD",
+                PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 3) to "ME",
+                PuzzleClueKeyDTO(ClueDirectionDTO.DOWN, 6) to "INC",
+            )
     }
 
     private val sessions = ConcurrentHashMap<String, GameSession>()
@@ -60,11 +63,17 @@ class GameWebSocketHandler : TextWebSocketHandler() {
         sessions[session.id] = GameSession(session)
     }
 
-    override fun afterConnectionClosed(session: WebSocketSession, status: CloseStatus) {
+    override fun afterConnectionClosed(
+        session: WebSocketSession,
+        status: CloseStatus,
+    ) {
         sessions.remove(session.id)
     }
 
-    override fun handleTextMessage(session: WebSocketSession, message: TextMessage) {
+    override fun handleTextMessage(
+        session: WebSocketSession,
+        message: TextMessage,
+    ) {
         val guess = Json.decodeFromString<ClueGuessDTO>(message.payload)
         sessions[session.id]?.lastGuessAt = Instant.now()
 
@@ -85,7 +94,10 @@ class GameWebSocketHandler : TextWebSocketHandler() {
         }
     }
 
-    private fun sendTo(session: WebSocketSession, message: GameServerMessageDTO) {
+    private fun sendTo(
+        session: WebSocketSession,
+        message: GameServerMessageDTO,
+    ) {
         if (session.isOpen) {
             session.sendMessage(TextMessage(Json.encodeToString(GameServerMessageDTO.serializer(), message)))
         }

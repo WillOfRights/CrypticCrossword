@@ -26,11 +26,21 @@ sealed class BaseCrypticCluePart :
         fun getFinalRevealedPartsFromChildren(children: List<CrypticCluePart>) =
             children.flatMap {
                 when {
-                    (it is CrypticWordplay) -> it.getWordplayExplanationNode().getAsFinalRevealedParts()
-                    (it is CrypticDefinition) ->
+                    (it is CrypticWordplay) -> {
+                        it.getWordplayExplanationNode().getAsFinalRevealedParts()
+                    }
+
+                    (it is CrypticDefinition) -> {
                         listOf(CrypticClueExplanationPart.ExplanationDefinitionPart(it.clueText))
-                    (it is CrypticLinkWord) -> listOf(CrypticClueExplanationPart.ExplanationLinkPart(it.clueText))
-                    else -> listOf(CrypticClueExplanationPart.ExplanationIgnoredPart(it.clueText))
+                    }
+
+                    (it is CrypticLinkWord) -> {
+                        listOf(CrypticClueExplanationPart.ExplanationLinkPart(it.clueText))
+                    }
+
+                    else -> {
+                        listOf(CrypticClueExplanationPart.ExplanationIgnoredPart(it.clueText))
+                    }
                 }
             }
 
@@ -45,4 +55,3 @@ sealed class BaseCrypticCluePart :
         )
     }
 }
-

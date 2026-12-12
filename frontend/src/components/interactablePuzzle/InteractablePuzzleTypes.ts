@@ -1,15 +1,15 @@
-import { ClueDirection, } from "../crosswordGrid/CrosswordGridTypes";
-import { CluePanelSolutionState, } from "../cluePanel/CluePanelTypes";
+import { ClueDirection } from '../crosswordGrid/CrosswordGridTypes';
+import { CluePanelSolutionState } from '../cluePanel/CluePanelTypes';
 
 enum InteractablePuzzleUnfocused {
-  NOT_FOCUSED,
+    NOT_FOCUSED,
 }
 
 type InteractablePuzzleFocusedState = {
-  colIdx: number,
-  rowIdx: number,
-  direction: ClueDirection,
-}
+    colIdx: number;
+    rowIdx: number;
+    direction: ClueDirection;
+};
 
 type InteractablePuzzleFocusState = InteractablePuzzleUnfocused.NOT_FOCUSED | InteractablePuzzleFocusedState;
 
@@ -18,8 +18,8 @@ type InteractablePuzzleFocusState = InteractablePuzzleUnfocused.NOT_FOCUSED | In
  * (such as the clue number we are focused on).
  */
 type InteractablePuzzleFocusedFull = InteractablePuzzleFocusedState & {
-  clueNumber: number,
-}
+    clueNumber: number;
+};
 
 /**
  * Type representing the focus of an interactable puzzle, exposed by the hook `InteractablePuzzleNavigation`
@@ -31,18 +31,18 @@ type InteractablePuzzleFocus = InteractablePuzzleUnfocused.NOT_FOCUSED | Interac
  * The different cardinal directions we can navigate the puzzle.
  */
 enum NavigationDirection {
-  RIGHT,
-  LEFT,
-  DOWN,
-  UP,
-};
+    RIGHT,
+    LEFT,
+    DOWN,
+    UP,
+}
 
 /**
  * Forwards or backwards, relevant for navigating a clue.
  */
 enum ForwardsOrBackwards {
-  FORWARDS,
-  BACKWARDS,
+    FORWARDS,
+    BACKWARDS,
 }
 
 /**
@@ -56,10 +56,10 @@ type ClueSolutionStates = Map<number, CluePanelSolutionState>;
  * state, as commanded by the server connection.
  */
 type ClueGuess = {
-  guess: string,
-  isComplete: boolean,
-  solutionState: CluePanelSolutionState,
-}
+    guess: string;
+    isComplete: boolean;
+    solutionState: CluePanelSolutionState;
+};
 
 /**
  * Map from clue number to its current `ClueGuess`.
@@ -72,21 +72,20 @@ type ClueGuesses = Map<number, ClueGuess>;
  * an across clue and a down clue that happen to share a number.
  */
 type CluesByDirection<T> = {
-  across: Map<number, T>,
-  down: Map<number, T>,
-}
+    across: Map<number, T>;
+    down: Map<number, T>;
+};
 
 export {
-  InteractablePuzzleUnfocused,
-  InteractablePuzzleFocusedState,
-  InteractablePuzzleFocusState,
-  InteractablePuzzleFocusedFull,
-  InteractablePuzzleFocus,
-  NavigationDirection,
-  ForwardsOrBackwards,
-  ClueSolutionStates,
-  ClueGuess,
-  ClueGuesses,
-  CluesByDirection,
-}
-
+    InteractablePuzzleUnfocused,
+    InteractablePuzzleFocusedState,
+    InteractablePuzzleFocusState,
+    InteractablePuzzleFocusedFull,
+    InteractablePuzzleFocus,
+    NavigationDirection,
+    ForwardsOrBackwards,
+    ClueSolutionStates,
+    ClueGuess,
+    ClueGuesses,
+    CluesByDirection,
+};
