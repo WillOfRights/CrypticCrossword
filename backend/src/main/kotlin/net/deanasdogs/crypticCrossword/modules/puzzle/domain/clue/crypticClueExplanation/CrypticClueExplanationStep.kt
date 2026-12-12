@@ -8,7 +8,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CrypticClueExplanationStep(
     /**
-     * The text that is represented by this step in the explanation (combining the clue and what has been yielded so far).
+     * The text that is represented by this step in the explanation (combining the clue and what has been yielded so
+     * far).
      */
     val text: String,
     val baseExplanationParts: List<CrypticClueExplanationPart>,

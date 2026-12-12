@@ -7,5 +7,6 @@ import org.springframework.boot.test.context.SpringBootTest
 class CrypticCrosswordApplicationTests {
     @Test
     fun contextLoads() {
+        // Passes as long as the Spring application context starts.
     }
 }

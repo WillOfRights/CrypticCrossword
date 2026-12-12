@@ -29,6 +29,7 @@ class ClueParserTest(
      */
     @ParameterizedTest(name = "Parse {0}")
     @MethodSource("basicIntegrationTestCases")
+    @Suppress("LongParameterList") // One parameter per column of the test case table.
     fun basicClueIntegrationTests(
         testCaseName: String,
         clueText: String,
@@ -58,6 +59,7 @@ class ClueParserTest(
 
     companion object {
         @JvmStatic
+        @Suppress("LongMethod") // A test data table - it grows with every case.
         fun basicIntegrationTestCases(): Stream<Arguments> =
             Stream.of(
                 // Double definition
@@ -139,7 +141,9 @@ class ClueParserTest(
                                 ),
                             ),
                     ),
-                    4, // TODO: Make this 3 when non-indicator juxtapositions do not require a step
+                    // TODO(https://github.com/WillOfRights/CrypticCrossword/issues/10):
+                    //  Make this 3 when non-indicator juxtapositions do not require a step
+                    4,
                 ),
                 // Cryptic juxtaposition with indicator
                 Arguments.of(

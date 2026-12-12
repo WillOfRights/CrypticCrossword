@@ -1,10 +1,10 @@
 import * as React from 'react';
 
-const {useCallback, useEffect, useRef} = React;
+const { useCallback, useEffect, useRef } = React;
 
-import {useSocket} from '../webSocket/WebSocketProvider';
-import {ClueGuess, ClueGuessType} from '../../schemas/domain/puzzle/ClueGuess';
-import {GameServerMessage, GameServerMessageType} from '../../schemas/domain/game/GameServerMessage';
+import { useSocket } from '../webSocket/WebSocketProvider';
+import { ClueGuess, ClueGuessType } from '../../schemas/domain/puzzle/ClueGuess';
+import { GameServerMessage, GameServerMessageType } from '../../schemas/domain/game/GameServerMessage';
 
 /**
  * Path suffix, relative to the site origin, that the game websocket is served from. Matches
@@ -17,11 +17,14 @@ export const GAME_WS_URL_SUFFIX = 'ws/game';
  * checked against a clue's answer.
  */
 function useCheckClueGuess() {
-    const {send} = useSocket();
+    const { send } = useSocket();
 
-    return useCallback((guess: ClueGuessType) => {
-        send(ClueGuess.parse(guess));
-    }, [send]);
+    return useCallback(
+        (guess: ClueGuessType) => {
+            send(ClueGuess.parse(guess));
+        },
+        [send],
+    );
 }
 
 /**
@@ -29,7 +32,7 @@ function useCheckClueGuess() {
  * sends (guess results and clue reveals) for the lifetime of the calling component.
  */
 function useGameMessages(onMessage: (message: GameServerMessageType) => void) {
-    const {subscribe} = useSocket();
+    const { subscribe } = useSocket();
 
     // Keep the latest callback in a ref so the subscription effect doesn't need to
     // resubscribe every time the caller passes a new function identity.
@@ -43,15 +46,11 @@ function useGameMessages(onMessage: (message: GameServerMessageType) => void) {
             const result = GameServerMessage.safeParse(data);
             if (result.success) {
                 onMessageRef.current(result.data);
-            }
-            else {
+            } else {
                 console.error('Received malformed game message', data, result.error);
             }
         });
     }, [subscribe]);
 }
 
-export {
-    useCheckClueGuess,
-    useGameMessages,
-};
+export { useCheckClueGuess, useGameMessages };

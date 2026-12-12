@@ -5,8 +5,12 @@ import arrow.core.raise.context.either
 import arrow.core.raise.context.ensure
 
 sealed interface YieldValidationError
+
 data object EmptyText : YieldValidationError
-data class NotAlphabetical(val text: String) : YieldValidationError
+
+data class NotAlphabetical(
+    val text: String,
+) : YieldValidationError
 
 /**
  * Shared validations and helpers to be reused across [YieldableCluePart]s.
@@ -20,7 +24,7 @@ object YieldUtils {
         either {
             ensure(clueText.isNotEmpty()) { EmptyText }
             ensure(
-                clueText.all { it in 'A'..'Z' || it in 'a'..'z' }
+                clueText.all { it in 'A'..'Z' || it in 'a'..'z' },
             ) { NotAlphabetical(clueText) }
             clueText.uppercase()
         }

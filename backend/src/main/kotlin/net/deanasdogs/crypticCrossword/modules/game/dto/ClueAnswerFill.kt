@@ -7,4 +7,6 @@ import kotlinx.serialization.Serializable
  */
 @JvmInline
 @Serializable
-value class ClueAnswerFill(val guess: String)
+value class ClueAnswerFill(
+    val guess: String,
+)

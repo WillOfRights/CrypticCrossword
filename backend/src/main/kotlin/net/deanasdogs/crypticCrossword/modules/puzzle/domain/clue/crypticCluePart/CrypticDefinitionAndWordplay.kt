@@ -1,10 +1,13 @@
 package net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart
 
+import arrow.core.EitherNel
+import arrow.core.flattenOrAccumulate
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.CrypticClueExplanation
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.CrypticClueExplanationPart
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.CrypticClueExplanationStep
+import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart.common.CluePartValidationError
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart.common.ParentCluePart
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueStructure.CrypticClueStructure
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueStructure.CrypticClueStructurePart
@@ -18,52 +21,42 @@ data class CrypticDefinitionAndWordplay(
     override val children: List<CrypticCluePart>,
 ) : BaseCrypticCluePart(),
     ParentCluePart {
-    // TODO: Move to validateSelf.
-    init {
-        // Validate that the children match the predicate we expect.
-        validateChildClueParts {
-            it is CrypticDefinition ||
-                it is CrypticWordplay ||
-                it is CrypticNonIndicatorText ||
-                it is CrypticLinkWord
-        }
-    }
-
     // Clue text is default clue text from joining children
-    override val clueText: String = defaultClueText
+    override val clueText: String get() = defaultClueText
 
     /**
-     * Definition part of this clue.
+     * Definition part of this clue, or null if there is not exactly one (reported by [validateSelf]).
      */
-    private val definition: CrypticDefinition =
-        ParentCluePart.Companion.getOnlyChild(children) {
-            it is CrypticDefinition
-        }
+    private val definition: CrypticDefinition?
+        get() = ParentCluePart.getOnlyChild(children) { it is CrypticDefinition }
 
     /**
-     * Wordplay part of this clue.
+     * Wordplay part of this clue, or null if there is not exactly one (reported by [validateSelf]).
      */
-    private val wordplay: CrypticWordplay =
-        ParentCluePart.Companion.getOnlyChild(children) {
-            it is CrypticWordplay
-        }
+    private val wordplay: CrypticWordplay?
+        get() = ParentCluePart.getOnlyChild(children) { it is CrypticWordplay }
 
     /**
      * Optional link word(s) between definition and wordplay.
      */
-    private val linkWord: CrypticLinkWord? =
-        ParentCluePart.Companion.getOptionalChild(children) {
-            it is CrypticLinkWord
-        }
+    private val linkWord: CrypticLinkWord?
+        get() = ParentCluePart.getOptionalChild(children) { it is CrypticLinkWord }
 
-    // TODO: Move to validateSelf.
-    init {
-        require(definition.yield == wordplay.yield) {
-            "The yielded answer from the definition and wordplay must match"
-        }
-    }
+    override val yield: String get() = definition?.yield.orEmpty()
 
-    override val yield: String = definition.yield
+    override fun validateSelf(): EitherNel<CluePartValidationError, Unit> =
+        listOf(
+            validateChildClueParts {
+                it is CrypticDefinition ||
+                    it is CrypticWordplay ||
+                    it is CrypticNonIndicatorText ||
+                    it is CrypticLinkWord
+            },
+            validateChildCount("definition", 1..1) { it is CrypticDefinition },
+            validateChildCount("wordplay", 1..1) { it is CrypticWordplay },
+            validateChildCount("link word", 0..1) { it is CrypticLinkWord },
+            validateYieldsMatch(definition, wordplay),
+        ).flattenOrAccumulate().map { }
 
     override fun getCrypticClueStructure(): CrypticClueStructure {
         val wordplayStep =
@@ -100,7 +93,9 @@ data class CrypticDefinitionAndWordplay(
 
     override fun getExplanation(): CrypticClueExplanation {
         val explanationSteps = mutableListOf<CrypticClueExplanationStep>()
-        val wordplayExplanationNode = wordplay.getWordplayExplanationNode()
+        val wordplayExplanationNode =
+            checkNotNull(wordplay) { "Cannot explain an invalid clue; validate() it first." }
+                .getWordplayExplanationNode()
 
         wordplayExplanationNode.process(
             { element: CrypticClueExplanationStep -> explanationSteps.add(element) },

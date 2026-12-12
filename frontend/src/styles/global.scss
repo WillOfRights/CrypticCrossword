@@ -14,8 +14,8 @@
     --color-verified: #000080;
     --color-verified-incorrect: #800000;
 
-    --font-body: "Times New Roman", Times, Georgia, serif;
-    --font-mono: "Courier New", Courier, monospace;
+    --font-body: 'Times New Roman', Times, Georgia, serif;
+    --font-mono: 'Courier New', Courier, monospace;
 }
 
 body {
@@ -35,7 +35,12 @@ header {
     }
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--font-body);
     color: var(--color-heading);
 }

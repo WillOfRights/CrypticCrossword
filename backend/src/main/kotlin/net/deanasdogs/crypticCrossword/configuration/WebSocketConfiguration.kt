@@ -11,13 +11,10 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 @Configuration
 @EnableWebSocket
 class WebSocketConfiguration : WebSocketConfigurer {
-
     override fun registerWebSocketHandlers(registry: WebSocketHandlerRegistry) {
         registry.addHandler(gameHandler(), "/ws/game")
     }
 
     @Bean
-    fun gameHandler(): WebSocketHandler {
-        return GameWebSocketHandler()
-    }
+    fun gameHandler(): WebSocketHandler = GameWebSocketHandler()
 }

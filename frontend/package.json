@@ -1,4 +1,14 @@
 {
+  "scripts": {
+    "format": "prettier --write src build",
+    "format:check": "prettier --check src build",
+    "typecheck": "tsc --noEmit"
+  },
+  "prettier": {
+    "tabWidth": 4,
+    "printWidth": 120,
+    "singleQuote": true
+  },
   "dependencies": {
     "classnames": "^2.5.1",
     "react": "^19.3.1",
@@ -11,6 +21,7 @@
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
     "esbuild-sass-plugin": "^3.6.0",
+    "prettier": "3.10.2",
     "typescript": "^7.0.2"
   }
 }

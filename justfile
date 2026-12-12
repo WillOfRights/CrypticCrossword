@@ -81,25 +81,53 @@ frontend-build mode="production": _ensure-run-dir
 
 # --- Quality ---
 
+# Run backend tests; optional filter is passed to -Dtest
+# e.g. `just test ClueParserTest` or `just test 'ClueParserTest#basicClueIntegrationTests'`
+test filter="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd backend
+    if [ -n '{{filter}}' ]; then
+        ./mvnw clean test -Dtest='{{filter}}'
+    else
+        ./mvnw clean test
+    fi
+
+# Rewrite all code into its canonical format: Kotlin via Spotless/ktlint, frontend via Prettier.
 format:
     #!/usr/bin/env bash
     set -euo pipefail
     echo "Formatting backend"
-    cd backend && ./mvnw spotless:apply
+    (cd backend && ./mvnw -q spotless:apply)
+    echo "Formatting frontend"
+    (cd frontend && npm run -s format)
+    echo "Formatted"
 
+# Run every check without changing files, reporting all failures rather than stopping at the first.
 lint:
     #!/usr/bin/env bash
-    set -euo pipefail
-    echo "Linting frontend"
-    cd frontend && npx eslint .
-    echo "Linting backend"
-    cd backend && ./mvnw spotbugs:check
+    set -uo pipefail
+    failed=()
+    check() {
+        local name="$1"; shift
+        echo "--- $name"
+        "$@" || failed+=("$name")
+    }
+    check "backend lint (detekt)"        bash -c 'cd backend && ./mvnw -q detekt:check'
+    check "backend format (spotless)"    bash -c 'cd backend && ./mvnw -q spotless:check'
+    check "frontend format (prettier)"   bash -c 'cd frontend && npm run -s format:check'
+    check "frontend types (tsc)"         bash -c 'cd frontend && npm run -s typecheck'
+    if [ ${#failed[@]} -gt 0 ]; then
+        printf 'Failed: %s\n' "${failed[@]}" >&2
+        exit 1
+    fi
+    echo "All checks passed"
 
 typecheck:
     #!/usr/bin/env bash
     set -euo pipefail
     echo "Type-checking frontend"
-    cd frontend && npx tsc --noEmit
+    cd frontend && npm run -s typecheck
     echo "Frontend type-checked"
 
 # --- Housekeeping ---

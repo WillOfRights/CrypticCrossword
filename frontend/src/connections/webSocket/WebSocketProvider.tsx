@@ -1,14 +1,14 @@
 import * as React from 'react';
 
-const {createContext, useContext, useState, useRef, useCallback} = React;
-import type {ReactNode} from 'react';
+const { createContext, useContext, useState, useRef, useCallback } = React;
+import type { ReactNode } from 'react';
 
-import {WebSocketContextValue, WebSocketStatus, MessageListener} from "./WebSocketTypes";
-import {useWebSocket} from "./WebSocket";
+import { WebSocketContextValue, WebSocketStatus, MessageListener } from './WebSocketTypes';
+import { useWebSocket } from './WebSocket';
 
 interface WebSocketProviderProps {
-    url: string,
-    children: ReactNode,
+    url: string;
+    children: ReactNode;
 }
 
 const WebSocketContext = createContext<WebSocketContextValue | null>(null);
@@ -16,7 +16,7 @@ const WebSocketContext = createContext<WebSocketContextValue | null>(null);
 /**
  * Provides a single shared websocket connection to the whole app.
  */
-function WebSocketProvider({url, children}: WebSocketProviderProps) {
+function WebSocketProvider({ url, children }: WebSocketProviderProps) {
     const [status, setStatus] = useState<WebSocketStatus>(WebSocketStatus.CONNECTING);
     const listenersRef = useRef<Set<MessageListener>>(new Set());
 
@@ -33,26 +33,25 @@ function WebSocketProvider({url, children}: WebSocketProviderProps) {
             onMessage: (data: unknown) => {
                 listenersRef.current.forEach((listener) => listener(data));
             },
-            onOpen: () => {setStatus(WebSocketStatus.CONNECTED)},
-            onClose: () => {setStatus(WebSocketStatus.DISCONNECTED)},
+            onOpen: () => {
+                setStatus(WebSocketStatus.CONNECTED);
+            },
+            onClose: () => {
+                setStatus(WebSocketStatus.DISCONNECTED);
+            },
             reconnect: true,
         },
     });
 
     return (
-        <WebSocketContext.Provider value={{ send: ws.send, status, subscribe }}>
-            {children}
-        </WebSocketContext.Provider>
+        <WebSocketContext.Provider value={{ send: ws.send, status, subscribe }}>{children}</WebSocketContext.Provider>
     );
 }
 
 function useSocket() {
     const ctx = useContext(WebSocketContext);
-    if (!ctx) throw new Error("useSocket outside WebSocketProvider");
+    if (!ctx) throw new Error('useSocket outside WebSocketProvider');
     return ctx;
 }
 
-export {
-    WebSocketProvider,
-    useSocket,
-};
+export { WebSocketProvider, useSocket };

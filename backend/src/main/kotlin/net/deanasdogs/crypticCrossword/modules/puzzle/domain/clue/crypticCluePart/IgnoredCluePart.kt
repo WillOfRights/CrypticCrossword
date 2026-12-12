@@ -9,7 +9,9 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 @SerialName("ignoredCluePart")
-data class IgnoredCluePart(val ignoredCluePart: CrypticCluePart) : CrypticCluePart() {
+data class IgnoredCluePart(
+    val ignoredCluePart: CrypticCluePart,
+) : CrypticCluePart() {
     override val clueText: String
         get() = ignoredCluePart.clueText
 }

@@ -1,59 +1,59 @@
 .crossword-grid {
-  display: block;
+    display: block;
 
-  .grid-square {
-    rect {
-      &.block {
-        fill: var(--color-border);
-      }
-      &.clue-highlighted {
-        fill: var(--color-highlight);
-      }
-      &.focused-square {
-        fill: var(--color-focus);
-      }
-      &.fillable {
-        fill: var(--color-surface);
-      }
+    .grid-square {
+        rect {
+            &.block {
+                fill: var(--color-border);
+            }
+            &.clue-highlighted {
+                fill: var(--color-highlight);
+            }
+            &.focused-square {
+                fill: var(--color-focus);
+            }
+            &.fillable {
+                fill: var(--color-surface);
+            }
+        }
+        .grid-square-number {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #555555;
+        }
+        .grid-square-fill {
+            font-family: var(--font-body);
+            font-size: 16px;
+            fill: var(--color-text);
+
+            text-anchor: middle;
+
+            &.verified {
+                fill: var(--color-verified);
+                font-weight: bold;
+            }
+        }
     }
-    .grid-square-number {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: #555555;
+
+    .grid-border {
+        fill: none;
+        stroke: var(--color-border);
     }
-    .grid-square-fill {
-      font-family: var(--font-body);
-      font-size: 16px;
-      fill: var(--color-text);
 
-      text-anchor: middle;
-
-      &.verified {
-        fill: var(--color-verified);
-        font-weight: bold;
-      }
+    .grid-lines {
+        stroke: #555555;
     }
-  }
 
-  .grid-border {
-   fill: none;
-    stroke: var(--color-border);
-  }
-
-  .grid-lines {
-    stroke: #555555;
-  }
-
-  .incorrect-clue-border {
-    fill: url(#incorrect-hatch);
-    pointer-events: none;
-    stroke: var(--color-verified-incorrect);
-    stroke-width: 2px;
-    stroke-dasharray: 4px 3px;
-  }
-  .incorrect-hatch-line {
-    stroke: var(--color-verified-incorrect);
-    stroke-width: 1px;
-    opacity: 0.35;
-  }
+    .incorrect-clue-border {
+        fill: url(#incorrect-hatch);
+        pointer-events: none;
+        stroke: var(--color-verified-incorrect);
+        stroke-width: 2px;
+        stroke-dasharray: 4px 3px;
+    }
+    .incorrect-hatch-line {
+        stroke: var(--color-verified-incorrect);
+        stroke-width: 1px;
+        opacity: 0.35;
+    }
 }

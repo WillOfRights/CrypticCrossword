@@ -135,19 +135,58 @@
 					</dependency>
 				</dependencies>
 			</plugin>
-      <plugin>
-        <groupId>com.github.ozsie</groupId>
-        <artifactId>detekt-maven-plugin</artifactId>
-        <version>1.23.8</version>
-        <executions>
-          <execution>
-            <phase>verify</phase>
-            <goals>
-              <goal>check</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
+			<plugin>
+				<groupId>com.github.ozsie</groupId>
+				<artifactId>detekt-maven-plugin</artifactId>
+				<version>1.23.8</version>
+				<configuration>
+					<!-- Overrides only; everything not in detekt.yml keeps detekt's defaults. -->
+					<config>${project.basedir}/detekt.yml</config>
+					<buildUponDefaultConfig>true</buildUponDefaultConfig>
+				</configuration>
+				<executions>
+					<execution>
+						<phase>verify</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<!-- Formatter: `./mvnw spotless:apply` rewrites, `spotless:check` (bound to verify) fails on drift. -->
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>3.12.0</version>
+				<configuration>
+					<!-- The up-to-date index lives in target/; with this few files, re-checking everything is instant. -->
+					<upToDateChecking>
+						<enabled>false</enabled>
+					</upToDateChecking>
+					<kotlin>
+						<includes>
+							<include>src/main/kotlin/**/*.kt</include>
+							<include>src/test/kotlin/**/*.kt</include>
+						</includes>
+						<ktlint>
+							<version>1.8.0</version>
+							<editorConfigOverride>
+								<ktlint_code_style>ktlint_official</ktlint_code_style>
+								<!-- Matches detekt's MaxLineLength so the two never disagree. -->
+								<max_line_length>120</max_line_length>
+							</editorConfigOverride>
+						</ktlint>
+					</kotlin>
+				</configuration>
+				<executions>
+					<execution>
+						<phase>verify</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
 

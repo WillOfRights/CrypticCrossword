@@ -1,8 +1,8 @@
 import './CrosswordGrid.scss';
 import * as React from 'react';
 
-import { GRID_BORDER_OUTLINE_SIZE, GRID_SQUARE_SIZE, } from './CrosswordGridConstants';
-import { ClueBorder, ClueDirection, } from './CrosswordGridTypes';
+import { GRID_BORDER_OUTLINE_SIZE, GRID_SQUARE_SIZE } from './CrosswordGridConstants';
+import { ClueBorder, ClueDirection } from './CrosswordGridTypes';
 
 /**
  * Size of one repeating tile of the incorrect-clue hatch pattern.
@@ -10,27 +10,29 @@ import { ClueBorder, ClueDirection, } from './CrosswordGridTypes';
 const HATCH_TILE_SIZE = 8;
 
 interface GridClueBordersProps {
-    clueBorders: ClueBorder[],
+    clueBorders: ClueBorder[];
 }
 
 /**
  * Draws one dashed, hatched outline per clue verified incorrect.
  */
 function GridClueBorders({ clueBorders }: GridClueBordersProps) {
-    return <>
-        <defs>
-            <pattern
-                id={'incorrect-hatch'}
-                width={HATCH_TILE_SIZE}
-                height={HATCH_TILE_SIZE}
-                patternUnits={'userSpaceOnUse'}
-                patternTransform={'rotate(45)'}
-            >
-                <line className={'incorrect-hatch-line'} x1={0} y1={0} x2={0} y2={HATCH_TILE_SIZE} />
-            </pattern>
-        </defs>
-        {clueBorders.map((clueBorder, idx) => _renderClueBorder(clueBorder, idx))}
-    </>;
+    return (
+        <>
+            <defs>
+                <pattern
+                    id={'incorrect-hatch'}
+                    width={HATCH_TILE_SIZE}
+                    height={HATCH_TILE_SIZE}
+                    patternUnits={'userSpaceOnUse'}
+                    patternTransform={'rotate(45)'}
+                >
+                    <line className={'incorrect-hatch-line'} x1={0} y1={0} x2={0} y2={HATCH_TILE_SIZE} />
+                </pattern>
+            </defs>
+            {clueBorders.map((clueBorder, idx) => _renderClueBorder(clueBorder, idx))}
+        </>
+    );
 }
 
 /**

@@ -1,14 +1,14 @@
 import './ClueAnswer.scss';
 import * as React from 'react';
 
-import { SquareType, } from "../crosswordGrid/CrosswordGridTypes";
-import { ClueAnswerSquare, } from "./ClueAnswerTypes";
+import { SquareType } from '../crosswordGrid/CrosswordGridTypes';
+import { ClueAnswerSquare } from './ClueAnswerTypes';
 
 interface ClueAnswerProps {
     /**
      * The `ClueAnswerSquare`s to display. An empty list indicates not to display anything.
      */
-    squares: ClueAnswerSquare[],
+    squares: ClueAnswerSquare[];
 }
 
 function ClueAnswer({ squares }: ClueAnswerProps) {

@@ -27,6 +27,7 @@ data class CrypticFodder(
     @Transient
     private val errorOrYield = YieldUtils.mapFodderToCanonicalYield(clueText)
     override val yield get() = errorOrYield.getOrElse { "" }
+
     override fun validateSelf(): EitherNel<CluePartValidationError, Unit> =
         errorOrYield
             .mapLeft { CluePartValidationError.InvalidClueTextAsFodder(clueText, it).nel() }
@@ -37,7 +38,9 @@ data class CrypticFodder(
             override fun process(
                 addExplanationStep: (CrypticClueExplanationStep) -> Unit,
                 constructAsExplanationParts: (List<CrypticClueExplanationPart>) -> List<CrypticClueExplanationPart>,
-            ) {}
+            ) {
+                // Fodder is self-explanatory, so it needs no explanation step of its own.
+            }
 
             override fun getAsIgnoredPart(): CrypticClueExplanationPart.ExplanationIgnoredPart =
                 CrypticClueExplanationPart.ExplanationIgnoredPart(clueText)

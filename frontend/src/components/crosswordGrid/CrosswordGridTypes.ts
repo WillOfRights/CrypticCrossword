@@ -29,9 +29,9 @@ enum SquareType {
  * make a `LetterSquare`.
  */
 type LetterSquareContent = {
-    fill: String,
-    number?: number,
-}
+    fill: String;
+    number?: number;
+};
 
 /**
  * Type representing a square in a puzzle as it is stored, with no solve information.
@@ -42,22 +42,22 @@ type PuzzleSquareContent = LetterSquareContent | SquareType.BLOCK;
  * A letter square nothing is yet known about, which may be freely edited.
  */
 type FillableSquare = LetterSquareContent & {
-    squareType: SquareType.FILLABLE,
-}
+    squareType: SquareType.FILLABLE;
+};
 
 /**
  * A letter square in a clue verified incorrect, which may still be edited.
  */
 type VerifiedIncorrectSquare = LetterSquareContent & {
-    squareType: SquareType.VERIFIED_INCORRECT,
-}
+    squareType: SquareType.VERIFIED_INCORRECT;
+};
 
 /**
  * A letter square verified correct, whose fill is fixed.
  */
 type VerifiedSquare = LetterSquareContent & {
-    squareType: SquareType.VERIFIED,
-}
+    squareType: SquareType.VERIFIED;
+};
 
 /**
  * A letter square whose fill may still be edited, as opposed to one verified correct. Solving works
@@ -84,25 +84,25 @@ type PuzzleSquare = LetterSquare | SquareType.BLOCK;
  * A letter square that only corresponds to an across clue.
  */
 type AcrossLetterSquareWithClue = LetterSquare & {
-    acrossClueNumber: number,
-    downClueNumber: undefined,
-}
+    acrossClueNumber: number;
+    downClueNumber: undefined;
+};
 
 /**
  * A letter square that only corresponds to a down clue.
  */
 type DownLetterSquareWithClue = LetterSquare & {
-    acrossClueNumber: undefined,
-    downClueNumber: number,
-}
+    acrossClueNumber: undefined;
+    downClueNumber: number;
+};
 
 /**
  * A letter square that has both across and down clues.
  */
 type LetterSquareWithBothClues = LetterSquare & {
-    acrossClueNumber: number,
-    downClueNumber: number,
-}
+    acrossClueNumber: number;
+    downClueNumber: number;
+};
 
 /**
  * Type representing a letter square as well as the clues that the individual square is part of.
@@ -119,8 +119,8 @@ type PuzzleSquareWithClues = LetterSquareWithClues | SquareType.BLOCK;
  * mapping the clue to it's associated letter squares.
  */
 type LetterSquareWithCluesAndIdxes = LetterSquareWithClues & {
-    rowIdx: number,
-    colIdx: number,
+    rowIdx: number;
+    colIdx: number;
 };
 
 /**
@@ -144,20 +144,22 @@ enum HighlightType {
 /**
  * Type representing a puzzle square as well as information about whether it is highlighted.
  */
-type PuzzleSquareWithHighlight = SquareType.BLOCK | LetterSquare & {
-    highlightType?: HighlightType,
-}
+type PuzzleSquareWithHighlight =
+    | SquareType.BLOCK
+    | (LetterSquare & {
+          highlightType?: HighlightType;
+      });
 
 /**
  * A border framing the squares corresponding to a clue that is answered incorrectly. Since incorrectness refers to
  * the whole clue, it is possible that an individual letter in these squares is still answered correctly.
  */
 type ClueBorder = {
-    direction: ClueDirection,
-    startRowIdx: number,
-    startColIdx: number,
-    length: number,
-}
+    direction: ClueDirection;
+    startRowIdx: number;
+    startColIdx: number;
+    length: number;
+};
 
 export {
     ClueDirection,

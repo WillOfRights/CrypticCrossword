@@ -1,8 +1,8 @@
 import * as React from 'react';
-import { CrypticClueExplanationType } from '../../schemas/domain/puzzle/CrypticClueExplanation'
+import { CrypticClueExplanationType } from '../../schemas/domain/puzzle/CrypticClueExplanation';
 
 interface CrypticClueExplanationBoxProps {
-  crypticClueExplanation: CrypticClueExplanationType,
+    crypticClueExplanation: CrypticClueExplanationType;
 }
 
 /**
@@ -10,9 +10,7 @@ interface CrypticClueExplanationBoxProps {
  * user through the steps of how it is constructed.
  */
 function ClueExplanationBox({ crypticClueExplanation }: CrypticClueExplanationBoxProps) {
-  return crypticClueExplanation.explanationSteps[0].text;
+    return crypticClueExplanation.explanationSteps[0].text;
 }
 
-export {
-  ClueExplanationBox,
-}
+export { ClueExplanationBox };
