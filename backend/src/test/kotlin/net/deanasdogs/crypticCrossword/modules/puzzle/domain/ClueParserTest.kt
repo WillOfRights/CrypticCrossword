@@ -1,6 +1,6 @@
 package net.deanasdogs.crypticCrossword.modules.puzzle.domain
 
-import net.deanasdogs.crypticCrossword.modules.core.parse.ParseResult
+import arrow.core.getOrElse
 import net.deanasdogs.crypticCrossword.modules.puzzle.api.ClueParseError
 import net.deanasdogs.crypticCrossword.modules.puzzle.api.ClueParser
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart.BaseCrypticCluePart
@@ -39,18 +39,10 @@ class ClueParserTest(
     ) {
         val parsedClueResult = clueParser.parseCrypticClue(clueText, answer, baseCrypticClueJson)
 
-        Assertions.assertFalse(parsedClueResult is ParseResult.Failure)
-            {
-                formatParseErrors(
-                    testCaseName,
-                    clueText,
-                    answer,
-                    baseCrypticClueJson,
-                    (parsedClueResult as ParseResult.Failure).errors,
-                )
+        val parsedClue =
+            parsedClueResult.getOrElse { errors ->
+                Assertions.fail(formatParseErrors(testCaseName, clueText, answer, baseCrypticClueJson, errors))
             }
-
-        val parsedClue = (parsedClueResult as ParseResult.Success).value
         // Trivial checks
         Assertions.assertEquals(clueText, parsedClue.clueText)
         Assertions.assertEquals(answer, parsedClue.answer)
@@ -203,7 +195,7 @@ class ClueParserTest(
 
                 appendLine("Encountered the following errors:")
                 for (error in errors) {
-                    appendLine(error.errorString)
+                    appendLine(error.message)
                 }
             }
     }

@@ -18,6 +18,7 @@ data class CrypticJuxtaposition(
 ) : CrypticWordplay(),
     ParentCluePart,
     CrypticIndicable<CrypticJuxtaposition> {
+    // TODO: Move to validateSelf.
     init {
         // Validate that the children match the predicate we expect.
         validateChildClueParts {
@@ -35,6 +36,7 @@ data class CrypticJuxtaposition(
             it is CrypticJuxtapositionIndicator
         }
 
+    // TODO: Move to validateSelf.
     init {
         if (indicator != null && !indicator.isBefore) {
             assert(children.filterIsInstance<CrypticWordplay>().size == 2) {

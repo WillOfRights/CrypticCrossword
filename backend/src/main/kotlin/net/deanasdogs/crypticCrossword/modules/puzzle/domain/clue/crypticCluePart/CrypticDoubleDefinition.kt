@@ -16,6 +16,7 @@ data class CrypticDoubleDefinition(
     override val children: List<CrypticCluePart>,
 ) : BaseCrypticCluePart(),
     ParentCluePart {
+    // TODO: Move to validateSelf.
     init {
         // Validate that the children match the predicate we expect.
         validateChildClueParts {
@@ -52,6 +53,7 @@ data class CrypticDoubleDefinition(
             it is CrypticLinkWord
         }
 
+    // TODO: Move to validateSelf.
     init {
         require(primaryDefinition.yield == secondaryDefinition.yield) {
             "The yielded answer from both definitions must match."

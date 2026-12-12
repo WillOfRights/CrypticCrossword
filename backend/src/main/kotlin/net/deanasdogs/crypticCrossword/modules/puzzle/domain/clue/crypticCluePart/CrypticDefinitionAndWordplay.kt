@@ -18,6 +18,7 @@ data class CrypticDefinitionAndWordplay(
     override val children: List<CrypticCluePart>,
 ) : BaseCrypticCluePart(),
     ParentCluePart {
+    // TODO: Move to validateSelf.
     init {
         // Validate that the children match the predicate we expect.
         validateChildClueParts {
@@ -55,6 +56,7 @@ data class CrypticDefinitionAndWordplay(
             it is CrypticLinkWord
         }
 
+    // TODO: Move to validateSelf.
     init {
         require(definition.yield == wordplay.yield) {
             "The yielded answer from the definition and wordplay must match"

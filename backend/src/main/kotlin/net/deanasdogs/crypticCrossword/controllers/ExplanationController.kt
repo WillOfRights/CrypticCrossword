@@ -1,6 +1,6 @@
-package net.deanasdogs.crypticCrossword.controllers.homepage
+package net.deanasdogs.crypticCrossword.controllers
 
-import net.deanasdogs.crypticCrossword.modules.core.parse.ParseResult
+import arrow.core.getOrElse
 import net.deanasdogs.crypticCrossword.modules.puzzle.api.ClueParser
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.CrypticClueExplanation
 import org.springframework.beans.factory.annotation.Autowired
@@ -13,7 +13,7 @@ class ExplanationController(
 ) {
     @GetMapping("/explain")
     fun explanationTest(): CrypticClueExplanation {
-        val successResult =
+        val parsedClue =
             clueParser.parseCrypticClue(
                 "Def1 placeholder bar",
                 "FOOBAR",
@@ -25,11 +25,11 @@ class ExplanationController(
                                 |[
                                     |{"type": "crypticSynonym", "clueText": "placeholder", "yield": "FOO" },
                                     |{"type": "nonIndicatorText", "clueText": " "},
-                                    |{"type": "crypticFodder", "clueText": "bar", "yield": "BAR"}
+                                    |{"type": "crypticFodder", "clueText": "bar" }
                                 |]}
                         |]}
                 """.trimMargin(),
-            ) as ParseResult.Success
-        return successResult.value.baseCrypticCluePart.getExplanation()
+            ).getOrElse { errors -> error(errors.joinToString("; ") { it.message }) }
+        return parsedClue.baseCrypticCluePart.getExplanation()
     }
 }

@@ -1,10 +1,15 @@
 package net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart
 
+import arrow.core.EitherNel
+import arrow.core.getOrElse
+import arrow.core.nel
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.CrypticClueExplanationPart
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.CrypticClueExplanationStep
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticClueExplanation.explanationNode.WordplayExplanationNode
+import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart.common.CluePartValidationError
 import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePart.common.YieldUtils
 
 /**
@@ -16,15 +21,16 @@ import net.deanasdogs.crypticCrossword.modules.puzzle.domain.clue.crypticCluePar
 @SerialName("crypticFodder")
 data class CrypticFodder(
     override val clueText: String,
-    override val yield: String,
 ) : CrypticWordplay() {
-    init {
-        // TODO: FIX
-        var validatedYield = YieldUtils.validateYieldMatchesCanonicalForm(yield, clueText)
-        require(validatedYield.isRight()) {
-            "The yield did not match the canonical form of the clue text: $validatedYield"
-        }
-    }
+    // Construct yield from [clueText] or default to empty if it is not in the domain, with [validateSelf] returning
+    // the error.
+    @Transient
+    private val errorOrYield = YieldUtils.mapFodderToCanonicalYield(clueText)
+    override val yield get() = errorOrYield.getOrElse { "" }
+    override fun validateSelf(): EitherNel<CluePartValidationError, Unit> =
+        errorOrYield
+            .mapLeft { CluePartValidationError.InvalidClueTextAsFodder(clueText, it).nel() }
+            .map { }
 
     override fun getWordplayExplanationNode(): WordplayExplanationNode =
         object : WordplayExplanationNode() {
